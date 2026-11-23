@@ -8,7 +8,7 @@ The crosswalks are attached to GitHub releases, one release per version. Each re
 
 | Version | Release | Use it for |
 |---|---|---|
-| **3.0 (November 2026), current** | [census-links-v3.0](https://github.com/lukasalthoff/data/releases/tag/census-links-v3.0) | New work. About 5% more links than 2.0. |
+| **3.0 (November 2026), current** | [census-links-v3.0](https://github.com/lukasalthoff/data/releases/tag/census-links-v3.0) | New work. About 18% more links than 2.0. |
 | 2.0 (February 2025) | [census-links-v2.0](https://github.com/lukasalthoff/data/releases/tag/census-links-v2.0) | Reproducing Althoff, Brookes Gray & Reichardt, "Mothers, Schools, and the Making of American Human Capital Mobility", which uses these links. |
 
 Single files can be fetched by URL, e.g. `https://github.com/lukasalthoff/data/releases/download/census-links-v3.0/1900_1930.csv`.
@@ -20,7 +20,7 @@ See the [version history](#version-history) for what changed.
 If you use this data, please cite:
 Althoff, Lukas, Brookes Gray, Harriet, & Reichardt, Hugo (2024). America’s Rise in Human Capital Mobility. [Working Paper](https://lukasalthoff.github.io/pdf/igm_mothers.pdf)
 
-## Data features (Version 2.0; Version 3.0 has about 20% more links)
+## Data features (Version 2.0; Version 3.0 has about 18% more links)
 - Links 42 million unique individuals across non-adjacent census decades (186 million total linked census records)
 - Covers approximately 16-24% of the US population during 1910-1940 and 2-14% during 1850-1900
 - Tracks women before and after marriage using SSN application data containing both maiden and married names
@@ -195,12 +195,12 @@ tab occupation_1900 occupation_1930
 
 ## Version history
 ### Version 3.0 (November 2026)
-Rebuilt links with a revised version of the linking algorithm. The 45 crosswalks hold 221.9 million links, up from 185.6 million in Version 2.0 (+20%). The gains are largest for pairs involving 1870-1910 (up to +50% for 1880-1900) and smallest for 1930-1950 (+1-3%). Changes include:
+Rebuilt links with a revised version of the linking algorithm. The 45 crosswalks hold 218.3 million links, up from 185.6 million in Version 2.0 (+18%). Changes include:
 - A faster, rewritten matching cascade for linking SSN applications to census records.
 - Parents who are themselves SSN applicants are recognized and linked through their own application, which adds links for fathers and mothers in years without a household link.
 - Corrected coding of marital status in the parent search, plus several smaller fixes to name and household matching.
 
-New in this version: a small share of records is linked to more than one record in the other census (about 0.5% in 1900-1910 and at most 1.1%, in 1930-1940). Version 2.0 had no such cases. Drop or pick among these before a one-to-one merge (e.g. in Stata, `duplicates tag histid_1900, gen(dup)`).
+As in Version 2.0, every crosswalk is one-to-one: within each census year a person has one record and a record one person, and each pair joins two years on the person, so a record appears at most once per crosswalk.
 
 ### Version 2.0 (February 2025)
 Updated links including
