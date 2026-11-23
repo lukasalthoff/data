@@ -3,11 +3,24 @@ This repository contains crosswalks to link census records for men and women in 
 
 NOTE: Some versions of the census use upper-case histid identifiers, others use lower-case identifiers. All of our links use the lower-case version. Please make sure to replace potential upper-case identifiers with lower-case equivalents before merging (e.g., in Stata: "replace histid = lower(histid)").
 
+## Download
+The crosswalks are attached to GitHub releases, one release per version. Each release has 45 census pairs, each as CSV and Stata `.dta` (`<year1>_<year2>.csv` / `.dta`, columns `histid_<year1>,histid_<year2>`), plus a `SHA256SUMS.txt` file to check downloads.
+
+| Version | Release | Use it for |
+|---|---|---|
+| **3.0 (November 2026), current** | [census-links-v3.0](https://github.com/lukasalthoff/data/releases/tag/census-links-v3.0) | New work. About 5% more links than 2.0. |
+| 2.0 (February 2025) | [census-links-v2.0](https://github.com/lukasalthoff/data/releases/tag/census-links-v2.0) | Reproducing Althoff, Brookes Gray & Reichardt, "Mothers, Schools, and the Making of American Human Capital Mobility", which uses these links. |
+
+Single files can be fetched by URL, e.g. `https://github.com/lukasalthoff/data/releases/download/census-links-v3.0/1900_1930.csv`.
+Until November 2026 the 2.0 files were stored in this folder with Git LFS; they are unchanged in the 2.0 release (same checksums).
+
+See the [version history](#version-history) for what changed.
+
 ### Citation
 If you use this data, please cite:
 Althoff, Lukas, Brookes Gray, Harriet, & Reichardt, Hugo (2024). America’s Rise in Human Capital Mobility. [Working Paper](https://lukasalthoff.github.io/pdf/igm_mothers.pdf)
 
-## Data features
+## Data features (Version 2.0; Version 3.0 has about 20% more links)
 - Links 42 million unique individuals across non-adjacent census decades (186 million total linked census records)
 - Covers approximately 16-24% of the US population during 1910-1940 and 2-14% during 1850-1900
 - Tracks women before and after marriage using SSN application data containing both maiden and married names
@@ -36,9 +49,9 @@ The dataset was constructed through a multi-stage process:
 
 ## Getting started
 1. **Download Census Crosswalks**
-   - Download the crosswalk files from this repository 
-   - Files are organized by census year pairs (e.g., `crosswalk_1850_1860.csv`)
-   - Each file contains linking identifiers and weights
+   - Download the crosswalk files from the [latest release](https://github.com/lukasalthoff/data/releases/tag/census-links-v3.0) (see [Download](#download))
+   - Files are organized by census year pairs (e.g., `1850_1860.csv`)
+   - Each file contains the pair of linked histids
 2. **Obtain Census Data from IPUMS**
    - Go to IPUMS USA website
    - Select census years
@@ -181,6 +194,14 @@ tab occupation_1900 occupation_1930
 
 
 ## Version history
+### Version 3.0 (November 2026)
+Rebuilt links with a revised version of the linking algorithm. The 45 crosswalks hold 221.9 million links, up from 185.6 million in Version 2.0 (+20%). The gains are largest for pairs involving 1870-1910 (up to +50% for 1880-1900) and smallest for 1930-1950 (+1-3%). Changes include:
+- A faster, rewritten matching cascade for linking SSN applications to census records.
+- Parents who are themselves SSN applicants are recognized and linked through their own application, which adds links for fathers and mothers in years without a household link.
+- Corrected coding of marital status in the parent search, plus several smaller fixes to name and household matching.
+
+New in this version: a small share of records is linked to more than one record in the other census (about 0.5% in 1900-1910 and at most 1.1%, in 1930-1940). Version 2.0 had no such cases. Drop or pick among these before a one-to-one merge (e.g. in Stata, `duplicates tag histid_1900, gen(dup)`).
+
 ### Version 2.0 (February 2025)
 Updated links including
 - Links to the 1950 census
