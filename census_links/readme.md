@@ -26,6 +26,33 @@ Althoff, Lukas, Brookes Gray, Harriet, & Reichardt, Hugo (2024). America’s Ris
 - Tracks women before and after marriage using SSN application data containing both maiden and married names
 - More representative than existing historical linked census datasets, particularly for women and racial minorities
 
+## How the versions compare
+We ran the same checks on all three versions. Version 1.0 is the preliminary 2023 set: 36 census pairs from 1850 to 1940, with no links to 1950.
+
+| | Version 1.0 (2023) | Version 2.0 (2025) | Version 3.0 (2026) |
+|---|---|---|---|
+| Links, all pairs | 114.8M (36 pairs) | 185.6M (45 pairs) | 218.3M (45 pairs) |
+| Links, the 36 pairs without 1950 | 114.8M | 122.6M | 151.3M |
+| Representativeness gap (lower is better) | 0.148 | 0.152 | 0.146 |
+| Literacy error rate (lower is better) | 4.1% | 4.1% | 4.0% |
+| Agreement with Census Tree links (higher is better) | 85.1% | 84.9% | 85.7% |
+
+**Linked records.** A record counts as linked if it appears in at least one crosswalk. Version 3.0 links more records in every census year, and most of the gain is among women ([by sex](figures/fig2_coverage_by_sex.png), [by census pair](figures/fig3_links_per_pair.png)).
+
+![Linked records and coverage by census year](figures/fig1_sample_size_by_year.png)
+
+**Representativeness.** For 16 characteristics (sex, race, nativity, marital status, urban and farm residence, age, schooling, labor force, wages and others) we compare linked records with the full census and take the absolute standardized difference. Lower is better. Version 3.0 is closer to the census on sex, labor force participation, wages and schooling, and somewhat further on nativity and urban or farm residence ([by characteristic](figures/fig5_representativeness_by_covariate.png)).
+
+![Representativeness of the linked sample](figures/fig4_representativeness.png)
+
+**Literacy error rate.** The share of links where the person is literate in the earlier census and illiterate in the later one, which should be rare for true links. The 1940 and 1950 censuses do not ask about literacy. For pairs with those years (dotted bars), literate means at least two years of school, and in 1950 only sample-line persons count, since only they were asked about schooling.
+
+![Literacy error rates](figures/fig6_error_rates.png)
+
+**Agreement with Census Tree links.** Among our links whose earlier record also has a Census Tree link, the share where both point to the same later record (pairs 1900 to 1940, pooled).
+
+![Agreement with Census Tree links](figures/fig7_ct_agreement.png)
+
 ## Data construction
 The dataset was constructed through a multi-stage process:
 1. **SSN Application Linking**
