@@ -3,15 +3,55 @@ This repository contains crosswalks to link census records for men and women in 
 
 NOTE: Some versions of the census use upper-case histid identifiers, others use lower-case identifiers. All of our links use the lower-case version. Please make sure to replace potential upper-case identifiers with lower-case equivalents before merging (e.g., in Stata: "replace histid = lower(histid)").
 
+## Download
+The crosswalks are attached to GitHub releases, one release per version. Each release has 45 census pairs, each as CSV and Stata `.dta` (`<year1>_<year2>.csv` / `.dta`, columns `histid_<year1>,histid_<year2>`), plus a `SHA256SUMS.txt` file to check downloads.
+
+| Version | Release | Use it for |
+|---|---|---|
+| **3.0 (November 2026), current** | [census-links-v3.0](https://github.com/lukasalthoff/data/releases/tag/census-links-v3.0) | New work. About 18% more links than 2.0. |
+| 2.0 (February 2025) | [census-links-v2.0](https://github.com/lukasalthoff/data/releases/tag/census-links-v2.0) | Reproducing Althoff, Brookes Gray & Reichardt, "Mothers, Schools, and the Making of American Human Capital Mobility", which uses these links. |
+
+Single files can be fetched by URL, e.g. `https://github.com/lukasalthoff/data/releases/download/census-links-v3.0/1900_1930.csv`.
+Until November 2026 the 2.0 files were stored in this folder with Git LFS; they are unchanged in the 2.0 release (same checksums).
+
+See the [version history](#version-history) for what changed.
+
 ### Citation
 If you use this data, please cite:
 Althoff, Lukas, Brookes Gray, Harriet, & Reichardt, Hugo (2024). America’s Rise in Human Capital Mobility. [Working Paper](https://lukasalthoff.github.io/pdf/igm_mothers.pdf)
 
-## Data features
+## Data features (Version 2.0; Version 3.0 has about 18% more links)
 - Links 42 million unique individuals across non-adjacent census decades (186 million total linked census records)
 - Covers approximately 16-24% of the US population during 1910-1940 and 2-14% during 1850-1900
 - Tracks women before and after marriage using SSN application data containing both maiden and married names
 - More representative than existing historical linked census datasets, particularly for women and racial minorities
+
+## How the versions compare
+We ran the same checks on all three versions. Version 1.0 is the preliminary 2023 set: 36 census pairs from 1850 to 1940, with no links to 1950.
+
+| | Version 1.0 (2023) | Version 2.0 (2025) | Version 3.0 (2026) |
+|---|---|---|---|
+| Links, all pairs | 114.8M (36 pairs) | 185.6M (45 pairs) | 218.3M (45 pairs) |
+| Links, the 36 pairs without 1950 | 114.8M | 122.6M | 151.3M |
+| Representativeness gap (lower is better) | 0.148 | 0.152 | 0.146 |
+| Literacy error rate (lower is better) | 4.1% | 4.1% | 4.0% |
+| Agreement with Census Tree links (higher is better) | 85.1% | 84.9% | 85.7% |
+
+**Linked records.** A record counts as linked if it appears in at least one crosswalk. Version 3.0 links more records in every census year, and most of the gain is among women ([by sex](figures/fig2_coverage_by_sex.png), [by census pair](figures/fig3_links_per_pair.png)).
+
+![Linked records and coverage by census year](figures/fig1_sample_size_by_year.png)
+
+**Representativeness.** For 16 characteristics (sex, race, nativity, marital status, urban and farm residence, age, schooling, labor force, wages and others) we compare linked records with the full census and take the absolute standardized difference. Lower is better. Version 3.0 is closer to the census on sex, labor force participation, wages and schooling, and somewhat further on nativity and urban or farm residence ([by characteristic](figures/fig5_representativeness_by_covariate.png)).
+
+![Representativeness of the linked sample](figures/fig4_representativeness.png)
+
+**Literacy error rate.** The share of links where the person is literate in the earlier census and illiterate in the later one, which should be rare for true links. The 1940 and 1950 censuses do not ask about literacy. For pairs with those years (dotted bars), literate means at least two years of school, and in 1950 only sample-line persons count, since only they were asked about schooling.
+
+![Literacy error rates](figures/fig6_error_rates.png)
+
+**Agreement with Census Tree links.** Among our links whose earlier record also has a Census Tree link, the share where both point to the same later record (pairs 1900 to 1940, pooled).
+
+![Agreement with Census Tree links](figures/fig7_ct_agreement.png)
 
 ## Data construction
 The dataset was constructed through a multi-stage process:
@@ -36,9 +76,9 @@ The dataset was constructed through a multi-stage process:
 
 ## Getting started
 1. **Download Census Crosswalks**
-   - Download the crosswalk files from this repository 
-   - Files are organized by census year pairs (e.g., `crosswalk_1850_1860.csv`)
-   - Each file contains linking identifiers and weights
+   - Download the crosswalk files from the [latest release](https://github.com/lukasalthoff/data/releases/tag/census-links-v3.0) (see [Download](#download))
+   - Files are organized by census year pairs (e.g., `1850_1860.csv`)
+   - Each file contains the pair of linked histids
 2. **Obtain Census Data from IPUMS**
    - Go to IPUMS USA website
    - Select census years
@@ -181,6 +221,14 @@ tab occupation_1900 occupation_1930
 
 
 ## Version history
+### Version 3.0 (November 2026)
+Rebuilt links with a revised version of the linking algorithm. The 45 crosswalks hold 218.3 million links, up from 185.6 million in Version 2.0 (+18%). Changes include:
+- A faster, rewritten matching cascade for linking SSN applications to census records.
+- Parents who are themselves SSN applicants are recognized and linked through their own application, which adds links for fathers and mothers in years without a household link.
+- Corrected coding of marital status in the parent search, plus several smaller fixes to name and household matching.
+
+As in Version 2.0, every crosswalk is one-to-one: within each census year a person has one record and a record one person, and each pair joins two years on the person, so a record appears at most once per crosswalk.
+
 ### Version 2.0 (February 2025)
 Updated links including
 - Links to the 1950 census
