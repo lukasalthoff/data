@@ -35,7 +35,7 @@ We ran the same checks on all three versions. Version 1.0 is the preliminary 202
 | Links, the 36 pairs without 1950 | 114.8M | 122.6M | 151.3M |
 | Representativeness gap (lower is better) | 0.148 | 0.152 | 0.146 |
 | Literacy error rate (lower is better) | 4.1% | 4.1% | 4.0% |
-| Agreement with Census Tree links (higher is better) | 85.1% | 84.9% | 85.7% |
+| Agreement with Census Tree links | 85.1% | 84.9% | 85.7% |
 
 **Linked records.** A record counts as linked if it appears in at least one crosswalk. Version 3.0 links more records in every census year, and most of the gain is among women ([by sex](figures/fig2_coverage_by_sex.png), [by census pair](figures/fig3_links_per_pair.png)).
 
